@@ -101,6 +101,7 @@ try {
   const dep = data.pagos?.[0]
   writeFileSync(join(publicDir, link + '.json'), JSON.stringify({
     slug: link, pdf: `/cotizacion/${link}.pdf`, idioma: data.idioma === 'en' ? 'en' : 'es',
+    facturaPdf: data.facturaPdf,
     titulo: data.tituloDocumento || (data.idioma === 'en' ? 'Estimate' : 'Cotización'),
     cliente: data.cliente?.nombre || '', atencion: data.cliente?.atencion || '',
     proyecto: data.proyecto?.titulo || '', direccion: data.proyecto?.direccion || '',
