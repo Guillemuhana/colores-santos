@@ -105,9 +105,6 @@
       </div>
       <ul id="points"></ul>
       <a class="pdf" id="pdf" href="#" target="_blank" rel="noopener">📄 <span id="l-pdf">Read the full proposal (PDF)</span></a>
-      <div id="progressInvoice" hidden>
-        <a class="pdf" id="invoicePdf" target="_blank" rel="noopener"></a>
-      </div>
     </section>
 
     <section class="card" id="signCard" hidden>
@@ -186,11 +183,6 @@
     $('points').innerHTML = ''
     for (const p of m.puntos || []) { const li = document.createElement('li'); li.textContent = p; $('points').append(li) }
     $('pdf').href = `${m.pdf}?v=${Date.now()}`
-    if (m.facturaPdf) {
-      $('invoicePdf').href = m.facturaPdf
-      $('invoicePdf').textContent = m.idioma === 'en' ? 'View Progress Invoice (PDF)' : 'Ver factura de avance (PDF)'
-      $('progressInvoice').hidden = false
-    }
     for (const k of ['project', 'date', 'total', 'deposit', 'pdf', 'sign', 'signsub', 'here', 'name', 'role', 'agree', 'done', 'donep', 'dl']) if ($('l-' + k)) $('l-' + k).textContent = t[k]
     $('clear').textContent = t.clear; $('send').textContent = t.btn; $('need').textContent = t.need
     show('summary'); show('signCard'); sizePad()
